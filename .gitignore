@@ -41,3 +41,11 @@ backups/
 
 # Only used to rebuild static/vendor/vendor.min.css
 node_modules/
+# Local-only maintainer docs, tests, CI, and build script (not needed on PythonAnywhere)
+docs/MAINTAINING.md
+tests/
+pytest.ini
+requirements-dev.txt
+requirements-browser.txt
+.github/workflows/test.yml
+scripts/build_vendor_css.js
