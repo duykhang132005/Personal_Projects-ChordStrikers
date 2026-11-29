@@ -109,7 +109,7 @@ Tokens are signed with `SECRET_KEY` and tied to the login session, so changing `
 
 ### Chord font
 
-Roboto Mono (Apache License 2.0) is self-hosted in `static/fonts/` (latin and Vietnamese subsets of the variable font, weights 400 to 700) and preloaded in `templates/index.html`, so sheets render with it on first paint and offline. If you replace the files, keep the `@font-face` URLs in `static/styles.css` and the preload links in sync.
+Roboto Mono (Apache License 2.0) is self-hosted in `static/fonts/` (latin and Vietnamese subsets of the variable font, weights 400 to 700) and preloaded in `templates/view_sheet.html` and `templates/creator.html`, so sheets render with it on first paint and offline. If you replace the files, keep the `@font-face` URLs in `static/styles.css` and the preload links in sync.
 
 ### SECRET_KEY is required
 
