@@ -1,36 +1,38 @@
-# 🎵 ChordStrikers Notation & Formatting Guide
+# ChordStrikers Chord Sheet Guide
 
-`ChordStrikers` processes text-based chord sheets and converts them into beautifully aligned, transposable, multi-column chord sheets.
+Write your song as plain text, with chords in square brackets. ChordStrikers lines the chords up above the right words and lets you transpose the whole song on View Sheet.
 
 ---
 
-## 1. Chord Syntax
+## 1. Adding chords
 
-Chords should be enclosed in square brackets (`[...]`).
+Put each chord in square brackets right before the syllable where it changes:
 
-### Supported Chord Types
-- **Basic Major / Minor**: `[C]`, `[Am]`, `[D]`
-- **Sharps & Flats**: `[F#]`, `[Bb]`, `[G#m]`
-- **7ths & Extended Chords**: `[G7]`, `[Cmaj7]`, `[Am7]`, `[Cadd9]`, `[Dsus4]`
-- **Slash (Bass) Chords**: `[C/E]`, `[G/B]`, `[F#/A#]`
-- **Diminished & Augmented**: `[Edim]`, `[Aaug]`, `[Bm7b5]`
-
-### Example
 ```text
-[C]You are my sunshine, my [F]only sun[C]shine
-You make me [F]happy when skies are [C]grey
+A[G]mazing [G7]grace, how [C]sweet the [G]sound
+That saved a wretch like [D]me
 ```
 
+### Chords you can use
+- **Major and minor:** `[C]`, `[Am]`, `[D]`
+- **Sharps and flats:** `[F#]`, `[Bb]`, `[G#m]`
+- **Sevenths and other extended chords:** `[G7]`, `[Cmaj7]`, `[Am7]`, `[Cadd9]`, `[Dsus4]`
+- **Slash chords (a different bass note):** `[C/E]`, `[G/B]`, `[F#/A#]`
+- **Diminished and augmented:** `[Edim]`, `[Aaug]`, `[Bm7b5]`
+
 ---
 
-## 2. Section Keywords
+## 2. Section headers
 
-Headers for song sections will automatically be highlighted and given distinct section styling.
+Label parts of the song so they stand out on View Sheet. Put each header on its own line, in either form:
 
-### Recognized Keywords
+- With a colon: `Chorus:` or `Verse 1:`
+- In brackets: `[Chorus]` or `[Verse 1]`
+
+### Headers ChordStrikers recognizes
 - `Intro`
-- `Verse` / `Verse 1` / `Verse 2`
-- `Prechorus` / `Pre-chorus` / `Pre Chorus`
+- `Verse` (also `Verse 1`, `Verse 2`, and so on)
+- `Prechorus`, `Pre-chorus` or `Pre Chorus`
 - `Chorus`
 - `Bridge`
 - `Melody`
@@ -39,23 +41,22 @@ Headers for song sections will automatically be highlighted and given distinct s
 
 ### Example
 ```text
-Chorus:
-[C]Singing ayo, [G]technology
-[Am]Walk into the club, [F]what do I see
+[Chorus]
+Oh when the [C]saints go marching in
+Oh when the saints go marching [G]in
 ```
 
 ---
 
-## 3. How Alignment Works
+## 3. On View Sheet
 
-- The parser reads your song text line by line.
-- When brackets `[Chord]` are detected inline with lyrics, the engine computes exact character positions.
-- The lyrics form the baseline width, while chords are padded and elevated to an aligned chord layer above the lyrics.
-- In **Sheet View**, clicking transpose (`+1` / `-1` / Sharp/Flat preference) instantly recalculates and updates all root and bass notes across the song.
+- Chords stay lined up above the lyrics, even when the sheet is split into columns.
+- **Transpose** (+1 or -1) moves every chord up or down, including slash chord bass notes. Choose sharps or flats to change how the chords are spelled.
+- **Reset** puts the transpose and text size back to how the song was written.
 
 ---
 
-## 4. Tips for Best Results
-- Use standard monospace spacing when drafting sheets.
-- Keep section headers on their own separate lines ending with a colon (e.g. `Verse 1:`).
-- Place bracketed chords directly in front of the syllable where the chord change occurs.
+## 4. Tips
+- Put a chord directly in front of the syllable where it changes, even in the middle of a word.
+- Keep each section header on its own line.
+- Only write a chord when it changes; you don't need to repeat it on every line.
