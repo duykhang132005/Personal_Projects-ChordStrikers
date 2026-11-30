@@ -47,5 +47,7 @@ tests/
 pytest.ini
 requirements-dev.txt
 requirements-browser.txt
-.github/workflows/test.yml
+.github/
+CONTRIBUTING.md
+.env.example
 scripts/build_vendor_css.js
