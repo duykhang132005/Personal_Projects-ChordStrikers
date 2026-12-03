@@ -335,13 +335,29 @@ def _artwork_url_from_itunes_results(results):
     return None
 
 
+def should_auto_fetch_cover(artist_name):
+    """Return False when an automatic iTunes search would be misleading.
+
+    Blank or whitespace-only artists, and the label Traditional (any case),
+    often match the wrong album art for folk and public-domain songs.
+    """
+    if artist_name is None:
+        return False
+    name = str(artist_name).strip()
+    if not name:
+        return False
+    if name.casefold() == 'traditional':
+        return False
+    return True
+
+
 def get_artist_image_url(artist_name):
     """
     Search iTunes for an artist and return album artwork (musicArtist has none).
 
     Returns a sanitized https image URL, or None if not found or an error occurs.
     """
-    if not artist_name:
+    if not should_auto_fetch_cover(artist_name):
         return None
     try:
         results = _itunes_search(artist_name, entity='album')
@@ -358,7 +374,13 @@ def get_song_image_url(song_title, artist_name=None, album_name=None):
     With an album name, tries that album (plus artist) first: one request,
     and the most exact cover. Then title+artist, title-only, artist albums.
     Returns a sanitized https image URL, or None if not found or an error occurs.
+
+    Skips the lookup when the artist is blank or Traditional, so folk songs
+    do not pick up a random iTunes cover.
     """
+    if not should_auto_fetch_cover(artist_name):
+        return None
+
     if album_name:
         try:
             term = f'{album_name} {artist_name}' if artist_name else album_name

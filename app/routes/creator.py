@@ -2,7 +2,7 @@ from flask import (
     Blueprint, render_template, request, redirect, url_for, flash, session, abort,
 )
 from ..models import Song
-from ..utils import normalise_spacing, process_song_text, get_song_image_url, sanitize_image_url
+from ..utils import normalise_spacing, process_song_text, get_song_image_url, sanitize_image_url, should_auto_fetch_cover
 from ..storage import save_song_content, load_song_content, delete_song_file
 from ..auth_helpers import login_required
 from .. import csrf, db
@@ -91,7 +91,7 @@ def create():
                 )
             if sanitized_custom:
                 new_song.image_url = sanitized_custom
-            else:
+            elif should_auto_fetch_cover(artist):
                 image_url = get_song_image_url(title, artist if artist else None, album)
                 if image_url:
                     new_song.image_url = image_url
@@ -155,11 +155,12 @@ def edit_song(song_id):
             artist_changed = song.artist != original_artist
             album_changed = song.album != original_album
             if title_changed or artist_changed or album_changed or not original_image_url:
-                song.image_url = get_song_image_url(
-                    song.title,
-                    song.artist if song.artist else None,
-                    song.album,
-                )
+                if should_auto_fetch_cover(song.artist):
+                    song.image_url = get_song_image_url(
+                        song.title,
+                        song.artist if song.artist else None,
+                        song.album,
+                    )
         
         # Validate required fields (artist is now optional)
         if not song.title:

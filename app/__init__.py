@@ -124,6 +124,9 @@ def create_app(test_config=None):
         _ensure_admin_user()
         purge_unsynced_songs_and_sheets()
 
+    from .cli import register_cli
+    register_cli(app)
+
     return app
 
 
